@@ -1,0 +1,11 @@
+configure terminal
+router ospf {{ ospf_process_id }}
+ area {{ area_id }}
+  interface {{ if_name }}
+   cost {{ new_cost }}
+  exit
+ exit
+exit
+{% if save_config %}
+write
+{% endif %}

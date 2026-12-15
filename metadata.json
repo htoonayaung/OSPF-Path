@@ -1,0 +1,8 @@
+{
+  "name": "OSPF Link Cost Control",
+  "description": "Multi-vendor OSPF link cost control web application for inspecting interface metrics, previewing CLI diffs, safely applying cost updates, and performing one-click rollbacks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

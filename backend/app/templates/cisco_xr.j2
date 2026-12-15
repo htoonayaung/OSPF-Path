@@ -1,0 +1,14 @@
+configure terminal
+router ospf {{ ospf_process_id }}
+ area {{ area_id }}
+  interface {{ if_name }}
+   cost {{ new_cost }}
+{% if save_config %}
+{% if commit_confirmed %}
+commit confirmed 60
+commit
+{% else %}
+commit
+{% endif %}
+{% endif %}
+end

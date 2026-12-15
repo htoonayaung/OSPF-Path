@@ -1,0 +1,8 @@
+system-view
+interface {{ if_name }}
+ ospf cost {{ new_cost }}
+ quit
+return
+{% if save_config %}
+save force
+{% endif %}

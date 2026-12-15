@@ -1,0 +1,13 @@
+Value INTERFACE ([A-Za-z0-9_./-]+)
+Value LINE_STATUS (up|down|administratively down)
+Value PROCESS_ID (\d+)
+Value AREA ([0-9.]+)
+Value COST (\d+)
+
+Start
+  ^${INTERFACE}\s+is\s+${LINE_STATUS},\s+line\s+protocol
+  ^.*Process\s+ID\s+${PROCESS_ID}.*Cost:\s+${COST} -> Continue
+  ^.*Area\s+${AREA} -> Record
+  ^\s*Process\s+ID\s+${PROCESS_ID}
+  ^\s*Area\s+${AREA}
+  ^\s*Cost:\s+${COST} -> Record

@@ -1,0 +1,10 @@
+Value INTERFACE ([A-Za-z0-9_./-]+)
+Value LINE_STATUS (up|down)
+Value PROCESS_ID (\d+)
+Value AREA ([0-9.]+)
+Value COST (\d+)
+
+Start
+  ^(?:Interface\s+)?${INTERFACE}\s+is\s+${LINE_STATUS}
+  ^.*OSPF\s+Process\s+${PROCESS_ID},\s+Area\s+${AREA}
+  ^.*Cost:\s+${COST} -> Record

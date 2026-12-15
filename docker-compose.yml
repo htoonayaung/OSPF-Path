@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ospf_control
+      POSTGRES_USER: ospf_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_DB_PASS}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ospf_admin -d ospf_control"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ospf_admin:${POSTGRES_PASSWORD:-CHANGE_ME_DB_PASS}@postgres:5432/ospf_control
+      DRY_RUN: ${DRY_RUN:-true}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY:-}
+      TELEMETRY_POLL_INTERVAL_SECONDS: ${TELEMETRY_POLL_INTERVAL_SECONDS:-120}
+      LOGIN_RATE_LIMIT_MAX: ${LOGIN_RATE_LIMIT_MAX:-5}
+      LOGIN_RATE_LIMIT_WINDOW_SECONDS: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:-300}
+      MAX_SYNC_WORKERS: ${MAX_SYNC_WORKERS:-8}
+      ENABLE_COMMIT_CONFIRMED: ${ENABLE_COMMIT_CONFIRMED:-true}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      # - "8443:443" # Uncomment when mounting internal OOB TLS certificates into nginx
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

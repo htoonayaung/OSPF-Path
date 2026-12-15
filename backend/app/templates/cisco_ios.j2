@@ -1,0 +1,7 @@
+configure terminal
+interface {{ if_name }}
+ ip ospf cost {{ new_cost }}
+end
+{% if save_config %}
+write memory
+{% endif %}

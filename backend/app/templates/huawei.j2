@@ -1,0 +1,12 @@
+system-view
+interface {{ if_name }}
+ ospf cost {{ new_cost }}
+ quit
+{% if commit_confirmed %}
+commit trial 60
+{% endif %}
+commit
+return
+{% if save_config %}
+save
+{% endif %}
